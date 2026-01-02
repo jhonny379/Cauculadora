@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Motocred - Liberação de Motos Elétricas</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- html2pdf.js for better PDF generation with CSS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="aaaxxxx.png" alt="Logo Motocred" id="logo" class="logo">
+            <h1>Simulação de Financiamento</h1>
+            <p>Motos Elétricas</p>
+        </header>
+
+        <main>
+            <form id="calcForm">
+                <div class="form-group">
+                    <label for="clientName"><i class="fas fa-user"></i> Nome do Cliente</label>
+                    <input type="text" id="clientName" placeholder="Ex: João da Silva" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="clientPhone"><i class="fas fa-whatsapp"></i> WhatsApp do Cliente</label>
+                    <input type="tel" id="clientPhone" placeholder="Ex: (11) 99999-9999" required>
+                    <small class="help">Informe DDD + número. Ex: (11) 99999-9999</small>
+                    <div id="phoneError" class="error hidden">Número inválido. Verifique DDD e número.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="motoModel"><i class="fas fa-motorcycle"></i> Modelo da Moto</label>
+                    <input type="text" id="motoModel" placeholder="Ex: Voltz EVS" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="motoPrice"><i class="fas fa-tag"></i> Valor da Moto (R$)</label>
+                    <input type="number" id="motoPrice" placeholder="0,00" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="downPayment"><i class="fas fa-hand-holding-usd"></i> Entrada (R$)</label>
+                    <input type="number" id="downPayment" placeholder="0,00" step="0.01">
+                </div>
+
+                <div class="row">
+                    <div class="form-group half">
+                        <label for="installments"><i class="fas fa-calendar-alt"></i> Parcelas</label>
+                        <select id="installments">
+                            <option value="12">12x</option>
+                            <option value="24">24x</option>
+                            <option value="36">36x</option>
+                            <option value="48">48x</option>
+                        </select>
+                    </div>
+                    <div class="form-group half">
+                        <label for="interestRate"><i class="fas fa-percentage"></i> Juros Mensal (%)</label>
+                        <input type="number" id="interestRate" value="0.99" step="0.01">
+                    </div>
+                </div>
+
+                <button type="button" onclick="calculateBudget()" class="btn-calculate">Calcular Orçamento</button>
+            </form>
+
+            <div id="resultArea" class="hidden">
+                <h2>Resumo do Orçamento</h2>
+                <div id="budgetContent" class="budget-card">
+                    <!-- Dynamic content will be inserted here -->
+                </div>
+
+                <div class="actions">
+                    <button onclick="shareWhatsApp()" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Enviar no WhatsApp</button>
+                    <button onclick="previewPDF()" class="btn-preview"><i class="fas fa-eye"></i> Pré-visualizar Documento</button>
+                    <button onclick="generatePDF()" class="btn-pdf"><i class="fas fa-file-pdf"></i> Baixar PDF</button>
+                </div>
+            </div>
+
+            <section id="history" class="history hidden">
+                <h2>Histórico de Orçamentos</h2>
+                <div id="historyList"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Motocred - Soluções em Mobilidade Elétrica</p>
+        </footer>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closePreview()">&times;</span>
+            <h2 style="text-align: center; margin-bottom: 20px; color: #2d3436;">Pré-visualização do Documento</h2>
+            <div id="previewArea"></div>
+            <div class="modal-actions">
+                <button onclick="downloadFromPreview()" class="btn-pdf"><i class="fas fa-file-pdf"></i> Baixar PDF</button>
+                <button onclick="closePreview()" class="btn-secondary">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
